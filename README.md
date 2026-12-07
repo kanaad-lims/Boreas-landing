@@ -1,16 +1,31 @@
-# React + Vite
+# BOREAS-AGENT landing page
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Marketing site and documentation for **BOREAS-AGENT**, a modular coding-agent
+harness built with LangGraph and Python. The landing page and `/docs` are static
+and informational; there is no backend.
 
-Currently, two official plugins are available:
+Product documentation is maintained in the
+[AgentHarness repository](https://github.com/kanaad-lims/AgentHarness), which is
+the source of truth for features, providers, installation, and roadmap status.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Development
 
-## React Compiler
+```bash
+npm install
+npm run dev       # start Vite
+npm run build     # typecheck + production build
+npm run lint
+npm run preview
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Structure
 
-## Expanding the ESLint configuration
+- `src/App.tsx` — switches between the landing page and `/docs`
+- `src/components/` — page sections, documentation, and SVG figures
+- `src/data.ts` — shared links, version, capabilities, and stack copy
+- `src/App.css`, `src/docs.css`, `src/index.css` — landing, docs, and global styles
+- `vercel.json` — rewrites `/docs` to the single-page app entry
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## License
+
+MIT

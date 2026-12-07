@@ -1,7 +1,7 @@
 import { MotionConfig } from 'framer-motion'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
-import Ticker from './components/Ticker'
+import StackStrip from './components/StackStrip'
 import DemoVideo from './components/DemoVideo'
 import Features from './components/Features'
 import Loop from './components/Loop'
@@ -11,11 +11,12 @@ import Footer from './components/Footer'
 import DocsPage from './components/DocsPage'
 import './App.css'
 
+const isDocs = window.location.pathname.replace(/\/+$/, '') === '/docs'
+
 function App() {
-  if (window.location.pathname.replace(/\/$/, '') === '/docs') {
+  if (isDocs) {
     return (
       <MotionConfig reducedMotion="user">
-        <div className="atmos" aria-hidden="true" />
         <div className="grain" aria-hidden="true" />
         <DocsPage />
       </MotionConfig>
@@ -24,13 +25,15 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="atmos" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
 
       <Nav />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero />
-        <Ticker />
+        <StackStrip />
         <DemoVideo />
         <Features />
         <Loop />
