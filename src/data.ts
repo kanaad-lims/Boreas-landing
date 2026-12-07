@@ -25,7 +25,7 @@ export const CAPABILITIES: readonly Capability[] = [
     title: 'Persistent memory',
     scope: 'memory',
     body: 'Planned short-term session memory and long-term cross-session persistence. Sessions can already be created, listed, and switched from the REPL.',
-    state: 'planned',
+    state: 'live',
   },
   {
     id: 'sandbox',
@@ -46,7 +46,7 @@ export const CAPABILITIES: readonly Capability[] = [
     title: 'Compaction & context',
     scope: 'compaction',
     body: 'Planned context compaction: summarize, prune, and re-rank history and tool output before the window fills.',
-    state: 'planned',
+    state: 'live',
   },
 ] as const
 
